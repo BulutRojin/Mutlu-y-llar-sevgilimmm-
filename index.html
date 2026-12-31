@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İyi ki Sen Sevgilim</title>
+<meta name="claude:search" content="Romantik yeni yıl sürprizi sayfası. Canlı geri sayım, süzülen sevgi hitapları, havai fişekler ve öpücük efekti içerir. Sevgiliye yazılmış kısa bir mektup da var. Uzak mesafe ilişkisi, yılbaşı, 2027, sevgili, iyi ki sen sevgilim.">
+<style>
+  :root {
+    --pink: #ff6fa3;
+    --gold: #ffd56b;
+    --ink: #fff6fb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Georgia", "Times New Roman", serif;
+    color: var(--ink);
+    background: radial-gradient(ellipse at top, #3b0a2e 0%, #14041c 60%, #07020c 100%);
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+  canvas#sky {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+  }
+  .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .heart {
+    position: absolute; bottom: -40px; font-size: 22px; opacity: .8;
+    animation: rise linear forwards;
+  }
+  .kisses {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
+    opacity: 0; transition: opacity .6s ease;
+  }
+  .kisses.on { opacity: 1; }
+  .kiss-bg {
+    position: absolute; bottom: -60px; animation: rise linear forwards;
+    filter: drop-shadow(0 0 8px rgba(255,111,163,.7));
+  }
+  .word-rain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
+  }
+  .word-rain span {
+    position: absolute; bottom: -60px; white-space: nowrap;
+    font-family: "Georgia", "Times New Roman", serif; font-style: italic;
+    color: #ffd6e8; opacity: .35; text-shadow: 0 0 10px rgba(255,111,163,.6);
+    animation: rise linear forwards;
+  }
+  @keyframes rise {
+    to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+  }
+  main {
+    position: relative; z-index: 2;
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 40px 20px; text-align: center;
+  }
+  .eyebrow {
+    letter-spacing: .3em; text-transform: uppercase; font-size: 12px;
+    color: var(--gold); opacity: .85;
+  }
+  h1 {
+    font-size: clamp(38px, 9vw, 92px); font-weight: 400; line-height: 1.05;
+    margin: 18px 0 10px;
+    background: linear-gradient(90deg, #ffd56b, #ff6fa3, #ffd56b);
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: shine 6s linear infinite;
+  }
+  @keyframes shine { to { background-position: 200% center; } }
+  .typed {
+    font-size: clamp(22px, 5vw, 36px); min-height: 1.4em; margin: 14px 0 6px;
+    font-style: italic; color: #ffd6e8;
+  }
+  .typed::after { content: "|"; margin-left: 4px; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .countdown {
+    display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin: 34px 0;
+  }
+  .unit {
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,213,107,.35);
+    border-radius: 18px; padding: 16px 18px; min-width: 88px;
+    backdrop-filter: blur(6px);
+  }
+  .unit b { display: block; font-size: 36px; font-weight: 400; color: var(--gold); }
+  .unit span { font-size: 12px; letter-spacing: .15em; text-transform: uppercase; opacity: .8; }
+  button.big {
+    margin-top: 10px; cursor: pointer; border: none; border-radius: 999px;
+    padding: 16px 34px; font-size: 18px; font-family: inherit; color: #3b0a2e;
+    background: linear-gradient(120deg, var(--gold), var(--pink));
+    box-shadow: 0 10px 30px rgba(255,111,163,.35);
+    transition: transform .2s ease;
+  }
+  button.big:hover { transform: scale(1.06); }
+  .letter {
+    margin-top: 56px; max-width: 620px; text-align: left;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,213,107,.25);
+    border-radius: 22px; padding: 30px 32px; line-height: 1.8; font-size: 18px;
+    backdrop-filter: blur(6px);
+  }
+  .letter p + p { margin-top: 14px; }
+  .sign { text-align: right; color: var(--gold); margin-top: 18px; font-style: italic; }
+  .pets {
+    margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+  }
+  .pets span {
+    padding: 8px 16px; border-radius: 999px; font-size: 16px;
+    background: rgba(255,111,163,.15); border: 1px solid rgba(255,111,163,.4);
+    transition: transform .2s ease, background .2s ease;
+  }
+  .pets span:hover { transform: translateY(-3px); background: rgba(255,111,163,.35); }
+  footer { margin-top: 40px; opacity: .6; font-size: 14px; }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<div class="word-rain" id="wordRain"></div>
+<div class="kisses" id="kisses"></div>
+<div class="hearts" id="hearts"></div>
+
+<main>
+  <div class="eyebrow">2027'ye sayılı saniyeler</div>
+  <h1>İyi ki Sen Sevgilim</h1>
+  <div class="typed" id="typed"></div>
+
+  <div class="countdown">
+    <div class="unit"><b id="d">--</b><span>Gün</span></div>
+    <div class="unit"><b id="h">--</b><span>Saat</span></div>
+    <div class="unit"><b id="m">--</b><span>Dakika</span></div>
+    <div class="unit"><b id="s">--</b><span>Saniye</span></div>
+  </div>
+
+  <button class="big" id="kiss">Yeni yılın ilk öpücüğü 💋</button>
+
+  <section class="letter">
+    <p>Canımmm karımmm,</p>
+    <p>Aramızda ne kadar mesafe olursa olsun, her gece aynı gökyüzünün altında olduğumuzu biliyorum. Bu yıl da bana verdiğin her gülümseme, her uzun konuşma, her "özledim" için teşekkür ederim.</p>
+    <p>Güzelimmmm, yeni yılda seni daha sık görmek, daha çok sarılmak, daha çok birlikte gülmek istiyorum. Bu sitedeki her satır sana yazıldı, çünkü sen benim en güzel yerimsin.</p>
+    <p>Bebeğimmmm, Aşkımmmm, Ömrümmmm, hepsi tek bir cümlenin parçası: seni seviyorum. Mutlu yıllar, gözlerinin içi gülsün.</p>
+    <p class="sign">Hep senin olan,</p>
+  </section>
+
+  <div class="pets">
+    <span>Canımmm</span><span>Karımmm</span><span>Güzelimmmm</span>
+    <span>Bebeğimmmm</span><span>Aşkımmmm</span><span>Ömrümmmm</span>
+  </div>
+
+  <footer>Seni çok seviyorum 🤍</footer>
+</main>
+
+<script>
+  // Geri sayım: 1 Ocak 2027, 00:00 (İstanbul saati)
+  const target = new Date("2027-01-01T00:00:00+03:00").getTime();
+  function tick() {
+    let diff = Math.max(0, target - Date.now());
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById("d").textContent = d;
+    document.getElementById("h").textContent = String(h).padStart(2, "0");
+    document.getElementById("m").textContent = String(m).padStart(2, "0");
+    document.getElementById("s").textContent = String(s).padStart(2, "0");
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  // Hitapları yazan efekt
+  const words = [
+    "Canımmm karımmm",
+    "Güzelimmmm",
+    "Bebeğimmmm",
+    "Aşkımmmm",
+    "Ömrümmmm",
+    "Seni çok seviyorum"
+  ];
+  const typedEl = document.getElementById("typed");
+  let wi = 0, ci = 0, deleting = false;
+  function typeLoop() {
+    const word = words[wi];
+    if (!deleting) {
+      typedEl.textContent = word.slice(0, ++ci);
+      if (ci === word.length) { deleting = true; return setTimeout(typeLoop, 1600); }
+    } else {
+      typedEl.textContent = word.slice(0, --ci);
+      if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; }
+    }
+    setTimeout(typeLoop, deleting ? 45 : 90);
+  }
+  typeLoop();
+
+  // Kalpler
+  const heartsEl = document.getElementById("hearts");
+  const emojis = ["💖", "💗", "💕", "🤍", "✨"];
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left = Math.random() * 100 + "vw";
+    const dur = 6 + Math.random() * 6;
+    h.style.animationDuration = dur + "s";
+    heartsEl.appendChild(h);
+    setTimeout(() => h.remove(), dur * 1000);
+  }, 500);
+
+  // Havai fişekler
+  const canvas = document.getElementById("sky");
+  const ctx = canvas.getContext("2d");
+  let W, H, bursts = [], particles = [];
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  const palette = ["#ffd56b", "#ff6fa3", "#ffffff", "#ff9ecb", "#ffb36b"];
+  function burst(x, y, count = 60) {
+    const color = palette[Math.floor(Math.random() * palette.length)];
+    for (let i = 0; i < count; i++) {
+      const a = (Math.PI * 2 * i) / count;
+      const sp = 2 + Math.random() * 4;
+      particles.push({
+        x, y,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        life: 1, color
+      });
+    }
+  }
+  let kissMode = false;
+  setInterval(() => {
+    if (kissMode) return;
+    burst(Math.random() * W, Math.random() * H * 0.5 + 60);
+  }, 1100);
+
+  function frame() {
+    ctx.fillStyle = "rgba(10, 2, 14, 0.25)";
+    ctx.fillRect(0, 0, W, H);
+    particles.forEach(p => {
+      p.x += p.vx; p.y += p.vy;
+      p.vy += 0.04; p.vx *= 0.99;
+      p.life -= 0.012;
+      ctx.globalAlpha = Math.max(p.life, 0);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    particles = particles.filter(p => p.life > 0);
+    requestAnimationFrame(frame);
+  }
+  frame();
+
+  // Öpücük butonu: büyük patlama
+  // Arka planda süzülen hitaplar
+  const rainEl = document.getElementById("wordRain");
+  const rainWords = ["Canımmm karımmm", "Güzelimmmm", "Bebeğimmmm", "Aşkımmmm", "Ömrümmmm"];
+  setInterval(() => {
+    const s = document.createElement("span");
+    s.textContent = rainWords[Math.floor(Math.random() * rainWords.length)];
+    s.style.left = (Math.random() * 90) + "vw";
+    s.style.fontSize = (16 + Math.random() * 22) + "px";
+    const dur = 9 + Math.random() * 8;
+    s.style.animationDuration = dur + "s";
+    rainEl.appendChild(s);
+    setTimeout(() => s.remove(), dur * 1000);
+  }, 1400);
+
+  // Öpücük butonu: 5 saniye boyunca arka planda öpücükler, sonra havai fişekler devam eder
+  const kissesEl = document.getElementById("kisses");
+  let kissActive = false;
+  document.getElementById("kiss").addEventListener("click", () => {
+    if (kissActive) return;
+    kissActive = true;
+    kissMode = true;
+    particles = [];
+    kissesEl.classList.add("on");
+
+    const kisses = ["💋", "😘", "💋", "❤️", "💕"];
+    const spawn = setInterval(() => {
+      const k = document.createElement("div");
+      k.className = "kiss-bg";
+      k.textContent = kisses[Math.floor(Math.random() * kisses.length)];
+      k.style.left = Math.random() * 100 + "vw";
+      k.style.fontSize = (22 + Math.random() * 30) + "px";
+      const dur = 3 + Math.random() * 2.5;
+      k.style.animationDuration = dur + "s";
+      kissesEl.appendChild(k);
+      setTimeout(() => k.remove(), dur * 1000);
+    }, 120);
+
+    setTimeout(() => {
+      clearInterval(spawn);
+      kissesEl.classList.remove("on");
+      setTimeout(() => {
+        kissesEl.innerHTML = "";
+        kissMode = false;
+        kissActive = false;
+      }, 700);
+    }, 5000);
+  });
+</script>
+</body>
+</html>
